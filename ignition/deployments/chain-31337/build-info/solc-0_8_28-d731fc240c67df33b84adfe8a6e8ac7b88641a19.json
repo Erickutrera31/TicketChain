@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-d731fc240c67df33b84adfe8a6e8ac7b88641a19",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.7.0"
+  },
+  "userSourceNameMap": {
+    "contracts/TicketChain.sol": "project/contracts/TicketChain.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/TicketChain.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.28;\r\n\r\ncontract TicketChain {\r\n\r\n    struct Ticket {\r\n        uint id;\r\n        string evento;\r\n        address propietario;\r\n        bool usado;\r\n    }\r\n\r\n    uint public contadorTickets;\r\n\r\n    mapping(uint => Ticket) public tickets;\r\n\r\n    function crearTicket(\r\n        string memory _evento,\r\n        address _propietario\r\n    ) public {\r\n\r\n        contadorTickets++;\r\n\r\n        tickets[contadorTickets] = Ticket(\r\n            contadorTickets,\r\n            _evento,\r\n            _propietario,\r\n            false\r\n        );\r\n    }\r\n\r\n    function transferirTicket(\r\n        uint _id,\r\n        address nuevoPropietario\r\n    ) public {\r\n\r\n        require(\r\n            tickets[_id].propietario == msg.sender,\r\n            \"No eres el propietario\"\r\n        );\r\n\r\n        tickets[_id].propietario =\r\n        nuevoPropietario;\r\n    }\r\n\r\n    function usarTicket(\r\n        uint _id\r\n    ) public {\r\n\r\n        tickets[_id].usado = true;\r\n    }\r\n\r\n    function obtenerPropietario(\r\n        uint _id\r\n    )\r\n    public\r\n    view\r\n    returns(address)\r\n    {\r\n        return tickets[_id].propietario;\r\n    }\r\n\r\n    function ticketUsado(\r\n        uint _id\r\n    )\r\n    public\r\n    view\r\n    returns(bool)\r\n    {\r\n        return tickets[_id].usado;\r\n    }\r\n}"
+      }
+    }
+  }
+}
